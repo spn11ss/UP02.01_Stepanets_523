@@ -95,6 +95,11 @@ namespace UP02._01_Stepanets.pages
             editWindow.Show();
         }
 
+        /// <summary>
+        /// Удаляет выбранный заказ вместе со всеми связанными позициями товаров из базы данных после подтверждения администратором.
+        /// </summary>
+        /// <param name="sender">Кнопка «Удалить заказ», инициировавшая событие.</param>
+        /// <param name="e">Аргументы события нажатия кнопки.</param>
         private void DeleteOrderButton_Click(object sender, RoutedEventArgs e)
         {
             Orders selectedOrder = OrdersListView.SelectedItem as Orders;

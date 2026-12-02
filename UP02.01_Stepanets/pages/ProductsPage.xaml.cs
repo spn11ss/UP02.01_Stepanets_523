@@ -61,6 +61,9 @@ namespace UP02._01_Stepanets.pages
             }
         }
 
+        /// <summary>
+        /// Загружает список товаров из базы данных с применением поиска по всем текстовым полям, сортировки и фильтрации по диапазону скидки.
+        /// </summary>
         public void LoadProducts()
         {
             if (ProductsListView == null)
@@ -194,7 +197,15 @@ namespace UP02._01_Stepanets.pages
                 finalPriceText.Text = $"{product.Price:N2} руб.";
             }
         }
-
+        /// <summary>
+        /// Загружает изображение товара в элемент интерфейса при отображении карточки в списке.
+        /// </summary>
+        /// <remarks>
+        /// <para>Метод извлекает имя файла фотографии из объекта <see cref="Products"/>, связанного через <c>DataContext</c>.</para>
+        /// <para>Сначала выполняется поиск файла в локальной директории приложения <c>images</c> с загрузкой в память (<see cref="BitmapCacheOption.OnLoad"/>) для предотвращения блокировки файла на диске, затем — во встроенных ресурсах сборки, а при отсутствии изображения подставляется стандартная заглушка <c>picture.png</c>.</para>
+        /// </remarks>
+        /// <param name="sender">Элемент управления <see cref="Image"/>, в который устанавливается изображение товара.</param>
+        /// <param name="e">Аргументы события загрузки элемента интерфейса.</param>
         private void ProductImage_Loaded(object sender, RoutedEventArgs e)
         {
             Image image = sender as Image;
@@ -295,6 +306,15 @@ namespace UP02._01_Stepanets.pages
             editWindow.Show();
         }
 
+        /// <summary>
+        /// Удаляет выбранный товар из базы данных и его файл изображения из папки приложения после проверки наличия товара в заказах.
+        /// </summary>
+        /// <remarks>
+        /// <para>Перед удалением метод проверяет, выбран ли элемент в <c>ProductsListView</c> и отсутствует ли товар в таблице <c>OrderProducts</c> (оформленных заказах).</para>
+        /// <para>После подтверждения пользователем запись удаляется из контекста базы данных, а привязанный файл изображения удаляется с диска из директории <c>images</c>, если он не является системной заглушкой <c>picture.png</c>.</para>
+        /// </remarks>
+        /// <param name="sender">Кнопка «Удалить товар», инициировавшая событие.</param>
+        /// <param name="e">Аргументы события нажатия кнопки.</param>
         private void DeleteProductButton_Click(object sender, RoutedEventArgs e)
         {
             Products selectedProduct = ProductsListView.SelectedItem as Products;

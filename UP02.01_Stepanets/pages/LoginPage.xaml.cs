@@ -25,6 +25,11 @@ namespace UP02._01_Stepanets.pages
             InitializeComponent();
         }
 
+        /// <summary>
+        /// Выполняет проверку введенных логина и пароля по базе данных и авторизует пользователя в системе.
+        /// </summary>
+        /// <param name="sender">Кнопка «Войти», инициировавшая событие.</param>
+        /// <param name="e">Аргументы события нажатия кнопки.</param>
         private void LoginButton_Click(object sender, RoutedEventArgs e)
         {
             string login = LoginTextBox.Text.Trim();

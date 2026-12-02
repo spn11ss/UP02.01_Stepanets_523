@@ -51,6 +51,13 @@ namespace UP02._01_Stepanets.windows
             SupplierComboBox.ItemsSource = Core.Context.Suppliers.ToList();
         }
 
+        /// <summary>
+        /// Настраивает форму для добавления нового товара или загружает данные редактируемого товара из базы данных.
+        /// </summary>
+        /// <remarks>
+        /// <para>В режиме добавления (<c>_productId == null</c>) скрывает панель идентификатора, заполняет поля значениями по умолчанию и устанавливает изображение-заглушку <c>picture.png</c>.</para>
+        /// <para>В режиме редактирования извлекает запись из контекста базы данных, заполняет элементы управления формы и загружает текущую фотографию товара из локальной директории <c>images</c> или встроенных ресурсов.</para>
+        /// </remarks>
         private void LoadProductData()
         {
             if (_productId == null)
@@ -117,6 +124,11 @@ namespace UP02._01_Stepanets.windows
             }
         }
 
+        /// <summary>
+        /// Загружает растровое изображение по указанному пути в оперативную память без блокировки исходного файла на диске.
+        /// </summary>
+        /// <param name="filePath">Абсолютный путь к файлу изображения на локальном диске.</param>
+        /// <returns>Инициализированный объект <see cref="BitmapImage"/> с кэшированием при загрузке (<see cref="BitmapCacheOption.OnLoad"/>).</returns>
         private BitmapImage LoadBitmapWithoutLock(string filePath)
         {
             BitmapImage bitmap = new BitmapImage();
@@ -142,17 +154,22 @@ namespace UP02._01_Stepanets.windows
             }
         }
 
-        // Масштабирование фото до 300x200 пикселей и сохранение в папку images приложения
+        /// <summary>
+        /// Масштабирует выбранное изображение до размера 300×200 пикселей и сохраняет его в формате JPEG в папку <c>images</c> приложения.
+        /// </summary>
+        /// <remarks>
+        /// <para>Для предотвращения конфликтов имен новому файлу присваивается уникальное имя на основе текущей даты и времени (<c>yyyyMMddHHmmss.jpg</c>).</para>
+        /// </remarks>
+        /// <param name="sourceFilePath">Полный путь к исходному файлу изображения, выбранному пользователем.</param>
+        /// <returns>Имя сохраненного файла изображения (без пути) для записи в базу данных.</returns>
         private string SaveResizedPhoto(string sourceFilePath)
         {
             string imagesDir = IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "images");
             IO.Directory.CreateDirectory(imagesDir);
 
-            // Имя файла из текущей даты и времени, чтобы названия не повторялись
             string newFileName = DateTime.Now.ToString("yyyyMMddHHmmss") + ".jpg";
             string destPath = IO.Path.Combine(imagesDir, newFileName);
 
-            // Загружаем и сразу сжимаем картинку до 300x200
             BitmapImage bitmap = new BitmapImage();
             bitmap.BeginInit();
             bitmap.UriSource = new Uri(sourceFilePath);
@@ -160,7 +177,6 @@ namespace UP02._01_Stepanets.windows
             bitmap.DecodePixelHeight = 200;
             bitmap.EndInit();
 
-            // Сохраняем в папку images
             JpegBitmapEncoder encoder = new JpegBitmapEncoder();
             encoder.Frames.Add(BitmapFrame.Create(bitmap));
 
@@ -172,6 +188,15 @@ namespace UP02._01_Stepanets.windows
             return newFileName;
         }
 
+        /// <summary>
+        /// Выполняет валидацию полей карточки товара, сохраняет запись в базу данных и обновляет фотографию товара на диске.
+        /// </summary>
+        /// <remarks>
+        /// <para>Проверяет заполнение обязательных текстовых полей и выпадающих списков, неотрицательность цены и складского остатка, а также корректность размера скидки (от 0 до 100 %).</para>
+        /// <para>Если пользователь выбрал новое изображение, сохраняет его уменьшенную копию (300×200 пикселей) через <see cref="SaveResizedPhoto"/> и удаляет старый файл фотографии из директории <c>images</c>, если он не является заглушкой <c>picture.png</c>.</para>
+        /// </remarks>
+        /// <param name="sender">Кнопка «Сохранить», инициировавшая событие.</param>
+        /// <param name="e">Аргументы события нажатия кнопки.</param>
         private void SaveButton_Click(object sender, RoutedEventArgs e)
         {
             string articul = ArticulTextBox.Text.Trim();
@@ -236,7 +261,6 @@ namespace UP02._01_Stepanets.windows
                 _currentProduct.Discount = discount;
                 _currentProduct.Description = description;
 
-                // Сохранение нового фото (300x200) и удаление старого из папки приложения
                 if (!string.IsNullOrEmpty(_selectedFullPath))
                 {
                     string savedFileName = SaveResizedPhoto(_selectedFullPath);

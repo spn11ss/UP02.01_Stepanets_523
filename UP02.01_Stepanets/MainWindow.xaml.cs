@@ -27,6 +27,11 @@ namespace UP02._01_Stepanets
             MainFrame.Navigate(new LoginPage());
         }
 
+        /// <summary>
+        /// Обрабатывает переход между страницами во фрейме: обновляет заголовок окна, ФИО текущего пользователя и видимость кнопок навигации.
+        /// </summary>
+        /// <param name="sender">Источник события навигации.</param>
+        /// <param name="e">Данные выполненного перехода, содержащие целевую страницу.</param>
         private void MainFrame_Navigated(object sender, NavigationEventArgs e)
         {
             Page currentPage = e.Content as Page;

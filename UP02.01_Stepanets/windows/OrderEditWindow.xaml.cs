@@ -26,6 +26,11 @@ namespace UP02._01_Stepanets.windows
         private Orders _currentOrder;
         private readonly List<OrderProducts> _orderItems = new List<OrderProducts>();
 
+        /// <summary>
+        /// Инициализирует окно добавления или редактирования заказа и блокирует повторное открытие окна.
+        /// </summary>
+        /// <param name="orderId">Идентификатор редактируемого заказа или <c>null</c> для создания нового заказа.</param>
+        /// <param name="parentPage">Ссылка на родительскую страницу списка заказов для обновления таблицы после сохранения.</param>
         public OrderEditWindow(int? orderId, OrdersPage parentPage)
         {
             InitializeComponent();
@@ -48,6 +53,9 @@ namespace UP02._01_Stepanets.windows
             ClientComboBox.ItemsSource = Core.Context.Users.ToList();
         }
 
+        /// <summary>
+        /// Подготавливает форму для создания нового заказа или загружает данные и состав существующего заказа из базы данных.
+        /// </summary>
         private void LoadOrderData()
         {
             if (_orderId == null)
@@ -70,11 +78,8 @@ namespace UP02._01_Stepanets.windows
 
             if (_currentOrder == null)
             {
-                MessageBox.Show(
-                    "Не удалось найти выбранный заказ в базе данных.",
-                    "Ошибка",
-                    MessageBoxButton.OK,
-                    MessageBoxImage.Error);
+                MessageBox.Show("Не удалось найти выбранный заказ в базе данных.", "Ошибка",
+                    MessageBoxButton.OK, MessageBoxImage.Error);
                 Close();
                 return;
             }
@@ -115,27 +120,26 @@ namespace UP02._01_Stepanets.windows
             }
         }
 
+        /// <summary>
+        /// Проверяет выбранный товар и его количество, после чего добавляет позицию в состав заказа или увеличивает количество существующей позиции.
+        /// </summary>
+        /// <param name="sender">Кнопка добавления товара в заказ, инициировавшая событие.</param>
+        /// <param name="e">Аргументы события нажатия кнопки.</param>
         private void AddProductItemButton_Click(object sender, RoutedEventArgs e)
         {
             Products selectedProduct = ProductComboBox.SelectedItem as Products;
 
             if (selectedProduct == null)
             {
-                MessageBox.Show(
-                    "Выберите товар из выпадающего списка.",
-                    "Предупреждение",
-                    MessageBoxButton.OK,
-                    MessageBoxImage.Warning);
+                MessageBox.Show("Выберите товар из выпадающего списка.", "Предупреждение",
+                    MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 
             if (!int.TryParse(CountTextBox.Text.Trim(), out int quantity) || quantity <= 0)
             {
-                MessageBox.Show(
-                    "Укажите корректное количество товара (целое число больше 0).",
-                    "Ошибка валидации",
-                    MessageBoxButton.OK,
-                    MessageBoxImage.Warning);
+                MessageBox.Show("Укажите корректное количество товара (целое число больше 0).", "Ошибка валидации",
+                    MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 
@@ -158,17 +162,19 @@ namespace UP02._01_Stepanets.windows
             RefreshOrderItemsList();
         }
 
+        /// <summary>
+        /// Удаляет выбранную позицию товара из списка состава текущего заказа.
+        /// </summary>
+        /// <param name="sender">Кнопка удаления позиции из заказа, инициировавшая событие.</param>
+        /// <param name="e">Аргументы события нажатия кнопки.</param>
         private void RemoveProductItemButton_Click(object sender, RoutedEventArgs e)
         {
             int index = OrderItemsListBox.SelectedIndex;
 
             if (index < 0 || index >= _orderItems.Count)
             {
-                MessageBox.Show(
-                    "Выберите позицию в списке состава заказа, чтобы убрать её.",
-                    "Предупреждение",
-                    MessageBoxButton.OK,
-                    MessageBoxImage.Warning);
+                MessageBox.Show("Выберите позицию в списке состава заказа, чтобы убрать её.", "Предупреждение",
+                    MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 
@@ -176,6 +182,15 @@ namespace UP02._01_Stepanets.windows
             RefreshOrderItemsList();
         }
 
+        /// <summary>
+        /// Выполняет валидацию данных заказа и сохраняет изменения в базу данных.
+        /// </summary>
+        /// <remarks>
+        /// <para>Метод проверяет заполнение всех обязательных полей, корректность числового кода получения, соответствие даты доставки и наличие хотя бы одной товарной позиции в заказе.</para>
+        /// <para>При переводе заказа в статус «Завершен» выполняется проверка достаточности остатков на складе и последующее списание количества товаров в таблице <c>Products</c>.</para>
+        /// </remarks>
+        /// <param name="sender">Кнопка «Сохранить», инициировавшая событие.</param>
+        /// <param name="e">Аргументы события нажатия кнопки.</param>
         private void SaveButton_Click(object sender, RoutedEventArgs e)
         {
             if (StatusComboBox.SelectedValue == null ||
@@ -184,41 +199,29 @@ namespace UP02._01_Stepanets.windows
                 OrderDatePicker.SelectedDate == null ||
                 DeliveryDatePicker.SelectedDate == null)
             {
-                MessageBox.Show(
-                    "Заполните все поля.",
-                    "Ошибка валидации",
-                    MessageBoxButton.OK,
-                    MessageBoxImage.Warning);
+                MessageBox.Show("Заполните все поля.", "Ошибка валидации",
+                    MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 
             if (!int.TryParse(CodeTextBox.Text.Trim(), out int code) || code <= 0)
             {
-                MessageBox.Show(
-                    "Код получения должен быть целым положительным числом.",
-                    "Ошибка валидации",
-                    MessageBoxButton.OK,
-                    MessageBoxImage.Warning);
+                MessageBox.Show("Код получения должен быть целым положительным числом.", "Ошибка валидации",
+                    MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 
             if (DeliveryDatePicker.SelectedDate.Value < OrderDatePicker.SelectedDate.Value)
             {
-                MessageBox.Show(
-                    "Дата доставки не может быть раньше даты оформления заказа.",
-                    "Ошибка валидации",
-                    MessageBoxButton.OK,
-                    MessageBoxImage.Warning);
+                MessageBox.Show("Дата доставки не может быть раньше даты оформления заказа.", "Ошибка валидации",
+                    MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 
             if (_orderItems.Count == 0)
             {
-                MessageBox.Show(
-                    "Добавьте в заказ хотя бы один товар.",
-                    "Ошибка валидации",
-                    MessageBoxButton.OK,
-                    MessageBoxImage.Warning);
+                MessageBox.Show("Добавьте в заказ хотя бы один товар.", "Ошибка валидации",
+                    MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 
@@ -241,11 +244,8 @@ namespace UP02._01_Stepanets.windows
                     if (dbProduct == null || item.Quantity > stockQuantity)
                     {
                         string productName = dbProduct?.Name?.Trim() ?? "Товар";
-                        MessageBox.Show(
-                            $"Невозможно завершить заказ: товара «{productName}» на складе недостаточно (в заказе: {item.Quantity} шт., в наличии: {stockQuantity} шт.).\n\nОтредактируйте количество товаров в заказе.",
-                            "Недостаточно товара на складе",
-                            MessageBoxButton.OK,
-                            MessageBoxImage.Warning);
+                        MessageBox.Show($"Невозможно завершить заказ: товара «{productName}» на складе недостаточно (в заказе: {item.Quantity} шт., в наличии: {stockQuantity} шт.).\n\nОтредактируйте количество товаров в заказе.",
+                            "Недостаточно товара на складе", MessageBoxButton.OK, MessageBoxImage.Warning);
                         return;
                     }
                 }
@@ -298,24 +298,16 @@ namespace UP02._01_Stepanets.windows
 
                 Core.Context.SaveChanges();
 
-                MessageBox.Show(
-                    isCompletingOrder && !wasAlreadyCompleted
-                        ? "Заказ завершен, остатки товаров на складе обновлены."
-                        : "Данные заказа успешно сохранены.",
-                    "Информация",
-                    MessageBoxButton.OK,
-                    MessageBoxImage.Information);
+                MessageBox.Show(isCompletingOrder && !wasAlreadyCompleted ? "Заказ завершен, остатки товаров на складе обновлены." : "Данные заказа успешно сохранены.",
+                    "Информация", MessageBoxButton.OK, MessageBoxImage.Information);
 
                 _parentPage?.LoadOrders();
                 Close();
             }
             catch (Exception ex)
             {
-                MessageBox.Show(
-                    "Ошибка при сохранении заказа: " + ex.Message,
-                    "Ошибка",
-                    MessageBoxButton.OK,
-                    MessageBoxImage.Error);
+                MessageBox.Show("Ошибка при сохранении заказа: " + ex.Message, "Ошибка",
+                    MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
