@@ -12,6 +12,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using UP02._01_Stepanets.pages;
 
 namespace UP02._01_Stepanets
 {
@@ -38,7 +39,7 @@ namespace UP02._01_Stepanets
             if (currentPage != null)
             {
                 PageTitleTextBlock.Text = currentPage.Title;
-                this.Title = "ООО «ВелосипедДрайв» — " + currentPage.Title;
+                this.Title = "ООО «МирИгрушек» — " + currentPage.Title;
             }
 
             bool isLoginPage = currentPage is LoginPage;
