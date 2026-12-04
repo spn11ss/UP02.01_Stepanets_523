@@ -187,6 +187,14 @@
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
+    <None Include="db\Stepanets24" />
+    <None Include="docs\24 Блок-схема алгоритма разработки приложения Степанец.pdf" />
+    <None Include="docs\24 ДиаграммаПрецедентов Степанец.drawio" />
+    <None Include="docs\24 ДиаграммаПрецедентов Степанец.drawio %283%29.pdf" />
+    <None Include="docs\24 РКБД Степанец.pdf" />
+    <None Include="docs\24 ТестовыеСценарии Степанец.docx" />
+    <None Include="docs\24 ТестовыеСценарии Степанец.pdf" />
+    <None Include="docs\ER-диаграмма.pdf" />
     <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
@@ -203,10 +211,7 @@
   <ItemGroup>
     <None Include="App.config" />
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="db\" />
-    <Folder Include="docs\" />
-  </ItemGroup>
+  <ItemGroup />
   <ItemGroup>
     <Resource Include="images\1.JPG" />
     <Resource Include="images\10.JPG" />
@@ -222,6 +227,7 @@
     <Resource Include="images\picture.png" />
     <Resource Include="images\icon.ico" />
     <Resource Include="icon.ico" />
+    <Content Include="db\schema.sql" />
     <Content Include="ToysModel.Context.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
       <LastGenOutput>ToysModel.Context.cs</LastGenOutput>
