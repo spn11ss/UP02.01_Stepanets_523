@@ -190,10 +190,11 @@
     <None Include="db\Stepanets24" />
     <None Include="docs\24 Блок-схема алгоритма разработки приложения Степанец.pdf" />
     <None Include="docs\24 ДиаграммаПрецедентов Степанец.drawio" />
-    <None Include="docs\24 ДиаграммаПрецедентов Степанец.pdf" />
+    <None Include="docs\24 ДиаграммаПрецедентов Степанец.drawio %281%29.pdf" />
     <None Include="docs\24 РКБД Степанец.pdf" />
     <None Include="docs\24 ТестовыеСценарии Степанец.docx" />
     <None Include="docs\24 ТестовыеСценарии Степанец.pdf" />
+    <None Include="docs\ER-диаграмма.pdf" />
     <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
