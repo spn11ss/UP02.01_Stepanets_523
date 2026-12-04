@@ -94,8 +94,8 @@
   - Логин: `94d5ous@gmail.com`
   - Пароль: `uzWC67`
 2. **Менеджер:**
-  - Логин: `ptec8ym@yahoo.com`
-  - Пароль: `LdNyos`
+  - Логин: `1diph5e@tutanota.com`
+  - Пароль: `8ntwUp`
 3. **Авторизованный клиент:**
-  - Логин: `yzls62@outlook.com`
-  - Пароль: `JlFRCZ`
+  - Логин: `5d4zbu@tutanota.com`
+  - Пароль: `rwVDh9`
