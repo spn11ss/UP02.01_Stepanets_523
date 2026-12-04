@@ -8,6 +8,7 @@ namespace UP02._01_Stepanets
 {
     internal class Core
     {
-
+        public static DB_Stepanets_ToysEntities Context = new DB_Stepanets_ToysEntities();
+        public static Users CurrentUser { get; set; }
     }
 }

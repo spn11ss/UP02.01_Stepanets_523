@@ -5,8 +5,42 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:UP02._01_Stepanets"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+        Title="ООО «МирИгрушек»" Height="720" Width="1150"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource MainBg}">
     <Grid>
-        
+        <Grid.RowDefinitions>
+            <RowDefinition Height="75" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Верхняя шапка приложения -->
+        <Grid Grid.Row="0" Background="{StaticResource SecondBg}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <Image Grid.Column="0" Source="/images/icon.png"
+                   Height="55" Margin="15,10" Stretch="Uniform" />
+
+            <TextBlock x:Name="PageTitleTextBlock" Grid.Column="1"
+                       Text="Авторизация" FontSize="20"/>
+
+            <StackPanel Grid.Column="2" Orientation="Horizontal" 
+                        VerticalAlignment="Center" Margin="0,0,15,0">
+                <TextBlock x:Name="UserFioTextBlock"/>
+                <Button x:Name="BackButton" Content="Назад"
+                        Style="{StaticResource AccentButton}" Visibility="Collapsed"
+                        Click="BackButton_Click" />
+                <Button x:Name="LogoutButton" Content="Выход"
+                        Style="{StaticResource AccentButton}" Visibility="Collapsed"
+                        Click="LogoutButton_Click" />
+            </StackPanel>
+        </Grid>
+
+        <!-- Область отображения страниц -->
+        <Frame x:Name="MainFrame" Grid.Row="1" NavigationUIVisibility="Hidden" Navigated="MainFrame_Navigated" />
     </Grid>
 </Window>

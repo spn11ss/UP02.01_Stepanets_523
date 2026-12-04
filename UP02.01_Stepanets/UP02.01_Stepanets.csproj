@@ -35,7 +35,7 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <PropertyGroup>
-    <ApplicationIcon>images\icon.ico</ApplicationIcon>
+    <ApplicationIcon>icon.ico</ApplicationIcon>
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
@@ -116,6 +116,10 @@
     <Compile Include="Users.cs">
       <DependentUpon>ToysModel.tt</DependentUpon>
     </Compile>
+    <Page Include="Dictionary.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="MainWindow.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -181,9 +185,10 @@
     <Resource Include="images\7.JPG" />
     <Resource Include="images\8.JPG" />
     <Resource Include="images\9.JPG" />
-    <Resource Include="images\icon.ico" />
     <Resource Include="images\icon.png" />
     <Resource Include="images\picture.png" />
+    <Resource Include="images\icon.ico" />
+    <Resource Include="icon.ico" />
     <Content Include="ToysModel.Context.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
       <LastGenOutput>ToysModel.Context.cs</LastGenOutput>
